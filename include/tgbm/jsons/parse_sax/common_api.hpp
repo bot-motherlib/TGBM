@@ -1,6 +1,7 @@
 #pragma once
 
 #include <bitset>
+#include <string>
 
 #include <kelcoro/stack_memory_resource.hpp>
 
@@ -66,7 +67,7 @@ struct sax_parser<T> {
       if (tok.got == object_end)
         break;
       tok.expect(key);
-      std::string_view cur_key = tok.str_m;
+      std::string cur_key(tok.str_m);
       co_yield {};
       co_yield dd::elements_of(generator_field(v, cur_key, tok, parsed_, r));
     }

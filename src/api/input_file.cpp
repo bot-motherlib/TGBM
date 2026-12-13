@@ -1,6 +1,6 @@
 #include <tgbm/api/input_file.hpp>
 
-#include <fmt/core.h>
+#include <fmt/format.h>
 
 #include <fstream>
 #include <sstream>

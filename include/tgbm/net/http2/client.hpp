@@ -60,11 +60,12 @@ struct http2_client : http_client {
   dd::task<int> send_request(on_header_fn_ptr on_header, on_data_part_fn_ptr on_data_part, http_request req,
                              deadline_t deadline) override {
     req.authority = host;
-    return impl.send_request(on_header, on_data_part, std::move(req), deadline);
+    hidi::status_t status = co_await impl.send_request(on_header, on_data_part, std::move(req), deadline);
+    co_return status.code;
   }
 
   dd::task<void> sleep(duration_t d, io_error_code& ec) override {
-    hidi::any_timer timer = get_ioctx().create_timer();
+    hidi::any_timer timer = get_ioctx().create_timer(hidi::timer_precision::exact);
     co_await hidi::net.sleep(timer, d, ec);
   }
 

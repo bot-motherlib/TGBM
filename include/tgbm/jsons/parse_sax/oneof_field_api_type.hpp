@@ -1,6 +1,7 @@
 #pragma once
 
 #include <bitset>
+#include <string>
 
 #include <utility>
 
@@ -54,7 +55,7 @@ struct sax_parser<T> {
       if (tok.got == object_end)
         break;
       tok.expect(key);
-      std::string_view key = tok.str_m;
+      std::string key(tok.str_m);
       co_yield {};
       co_yield dd::elements_of(get_generator_field(v, key, tok, parsed_, r));
     }

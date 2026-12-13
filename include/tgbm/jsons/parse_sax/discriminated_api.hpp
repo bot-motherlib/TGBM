@@ -2,6 +2,10 @@
 
 #include <kelcoro/stack_memory_resource.hpp>
 
+#include <deque>
+#include <string>
+#include <vector>
+
 #include <tgbm/jsons/sax.hpp>
 #include <tgbm/utils/traits.hpp>
 
@@ -27,6 +31,7 @@ struct sax_parser<T> {
 
     std::vector<sax_token> buf_toks;
     buf_toks.reserve(10);
+    std::deque<std::string> buf_strs;
     {
       sax_token token;
       token.got = object_begin;
@@ -47,7 +52,9 @@ struct sax_parser<T> {
         default:
           break;
       }
-      buf_toks.emplace_back(tok);
+      sax_token& buffered = buf_toks.emplace_back(tok);
+      if (tok.got == key || tok.got == string)
+        buffered.str_m = buf_strs.emplace_back(tok.str_m);
       co_yield {};
     } while (!(depth == 1 && tok.got == key && tok.str_m == T::discriminator));
 

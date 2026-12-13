@@ -4,7 +4,7 @@
 #include <tgbm/utils/box.hpp>
 #include <tgbm/utils/url_encoded.hpp>
 
-#include <fmt/core.h>
+#include <fmt/format.h>
 #include <fmt/ranges.h>
 
 consteval int sstest1() {
