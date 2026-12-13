@@ -13,7 +13,7 @@ struct answer_shipping_query_request {
   bool ok;
   /* Required if ok is True. A JSON-serialized Array of available shipping options. */
   optional<arrayof<ShippingOption>> shipping_options;
-  /* Required if ok is False. Error message in human readable form that explains why it is impossible to
+  /* Required if ok is False. Error message in human-readable form that explains why it is impossible to
    * complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display
    * this message to the user. */
   optional<String> error_message;

@@ -73,7 +73,7 @@ struct InlineKeyboardButton {
     /* Optional. Description of the Web App that will be launched when the user presses the button. The Web
        App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery.
        Available only in private chats between a user and the bot. Not supported for messages sent on behalf
-       of a business account. */
+       of a business account and ephemeral messages. */
     k_web_app,
     /* Optional. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the
        Telegram Login Widget. Not supported for ephemeral messages. */
@@ -101,7 +101,7 @@ struct InlineKeyboardButton {
     k_callback_game,
     /* Optional. If set, then the button is disabled and does nothing */
     k_disabled,
-    /* Optional. Specify True, to send a Pay button. Substrings “” and “XTR” in the buttons's text will be
+    /* Optional. Specify True to send a Pay button. Substrings “” and “XTR” in the button's text will be
        replaced with a Telegram Star icon.NOTE: This type of button must always be the first button in the
        first row and can only be used in invoice messages. */
     k_pay,

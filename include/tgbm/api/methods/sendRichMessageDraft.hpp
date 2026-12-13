@@ -12,7 +12,7 @@ struct send_rich_message_draft_request {
    * animated. Otherwise, the draft is replaced without animation. */
   Integer draft_id;
   /* The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL
-   * isn't supported. */
+   * aren't supported. */
   box<InputRichMessage> rich_message;
   /* Unique identifier for the target message thread */
   optional<Integer> message_thread_id;

@@ -39,7 +39,7 @@ dd::task<void> echo_audio(tgbm::bot& bot, int64_t chatid, std::string fileid) {
   // send it back
 
   tgbm::api::Message msg = co_await bot.api.sendVoice(
-      {.chat_id = chatid, .voice = tgbm::api::InputFile::from_file(temppath, "audio/ogg")});
+      {.voice = tgbm::api::InputFile::from_file(temppath, "audio/ogg"), .chat_id = chatid});
 
   fmt::println("echo audio message: {:p}", msg);
 }

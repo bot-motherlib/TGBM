@@ -8,7 +8,7 @@ namespace tgbm::api {
 struct ChatFullInfo {
   /* Unique identifier for this chat. This number may have more than 32 significant bits and some programming
    * languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits,
-   * so a signed 64-bit integer or double-precision float type are safe for storing this identifier. */
+   * so a signed 64-bit integer or double-precision float type is safe for storing this identifier. */
   Integer id;
   /* Type of the chat, can be either “private”, “group”, “supergroup” or “channel” */
   String type;
@@ -87,7 +87,7 @@ struct ChatFullInfo {
   /* Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and
    * vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some
    * programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52
-   * bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier. */
+   * bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. */
   optional<Integer> linked_chat_id;
   /* Optional. For supergroups, the location to which the supergroup is connected */
   box<ChatLocation> location;
@@ -105,11 +105,16 @@ struct ChatFullInfo {
   box<User> guard_bot;
   /* Optional. The Community to which the chat belongs */
   box<Community> community;
+  /* Optional. For private chats, the TON wallet card of the user, which is shown on their profile page */
+  box<TonWalletCard> ton_wallet_card;
+  /* Optional. For private chats, supergroups and channels, the theme of the screen for sharing a link to the
+   * user or the chat; omitted if the default theme is used */
+  box<ChatShareTheme> share_theme;
   /* Optional. True, if the supergroup chat is a forum (has topics enabled) */
   optional<True> is_forum;
   /* Optional. True, if the chat is the direct messages chat of a channel */
   optional<True> is_direct_messages;
-  /* Optional. True, if privacy settings of the other party in the private chat allows to use
+  /* Optional. True, if the privacy settings of the other party in the private chat allow using
    * tg://user?id=<user_id> links only in chats with the user */
   optional<True> has_private_forwards;
   /* Optional. True, if the privacy settings of the other party restrict sending voice and video note messages

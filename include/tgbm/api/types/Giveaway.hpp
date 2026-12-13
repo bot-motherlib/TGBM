@@ -10,9 +10,9 @@ struct Giveaway {
   arrayof<Chat> chats;
   /* Point in time (Unix timestamp) when winners of the giveaway will be selected */
   Integer winners_selection_date;
-  /* The number of users which are supposed to be selected as winners of the giveaway */
+  /* The number of users who are supposed to be selected as winners of the giveaway */
   Integer winner_count;
-  /* Optional. Description of additional giveaway prize */
+  /* Optional. Description of an additional giveaway prize */
   optional<String> prize_description;
   /* Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which
    * eligible users for the giveaway must come. If empty, then all users can participate in the giveaway.

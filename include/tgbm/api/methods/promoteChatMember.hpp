@@ -26,7 +26,7 @@ struct promote_chat_member_request {
    * administrators that they have promoted, directly or indirectly (promoted by administrators that were
    * appointed by him) */
   optional<bool> can_promote_members;
-  /* Pass True if the administrator can change chat title, photo and other settings */
+  /* Pass True if the administrator can change the chat title, photo and other settings */
   optional<bool> can_change_info;
   /* Pass True if the administrator can invite new users to the chat */
   optional<bool> can_invite_users;

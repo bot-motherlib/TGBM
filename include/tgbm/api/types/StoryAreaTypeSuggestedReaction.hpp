@@ -11,7 +11,7 @@ struct StoryAreaTypeSuggestedReaction {
   box<ReactionType> reaction_type;
   /* Optional. Pass True if the reaction area has a dark background */
   optional<bool> is_dark;
-  /* Optional. Pass True if reaction area corner is flipped */
+  /* Optional. Pass True if the reaction area corner is flipped */
   optional<bool> is_flipped;
 
   consteval static bool is_mandatory_field(std::string_view name) {

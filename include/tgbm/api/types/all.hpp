@@ -2,6 +2,7 @@
 
 #include <tgbm/api/types/Update.hpp>
 #include <tgbm/api/types/WebhookInfo.hpp>
+#include <tgbm/api/types/BotFullInfo.hpp>
 #include <tgbm/api/types/User.hpp>
 #include <tgbm/api/types/Chat.hpp>
 #include <tgbm/api/types/ChatFullInfo.hpp>
@@ -29,6 +30,7 @@
 #include <tgbm/api/types/Video.hpp>
 #include <tgbm/api/types/VideoNote.hpp>
 #include <tgbm/api/types/Voice.hpp>
+#include <tgbm/api/types/Widget.hpp>
 #include <tgbm/api/types/PaidMediaInfo.hpp>
 #include <tgbm/api/types/PaidMedia.hpp>
 #include <tgbm/api/types/PaidMediaLivePhoto.hpp>
@@ -107,6 +109,8 @@
 #include <tgbm/api/types/SuggestedPostDeclined.hpp>
 #include <tgbm/api/types/SuggestedPostPaid.hpp>
 #include <tgbm/api/types/SuggestedPostRefunded.hpp>
+#include <tgbm/api/types/PaidMessagesWaived.hpp>
+#include <tgbm/api/types/TonWalletTransfer.hpp>
 #include <tgbm/api/types/GiveawayCreated.hpp>
 #include <tgbm/api/types/Giveaway.hpp>
 #include <tgbm/api/types/GiveawayWinners.hpp>
@@ -134,6 +138,13 @@
 #include <tgbm/api/types/CopyTextButton.hpp>
 #include <tgbm/api/types/DisabledButton.hpp>
 #include <tgbm/api/types/CallbackQuery.hpp>
+#include <tgbm/api/types/WidgetQueryType.hpp>
+#include <tgbm/api/types/WidgetQueryTypeData.hpp>
+#include <tgbm/api/types/WidgetQueryTypeSignData.hpp>
+#include <tgbm/api/types/WidgetQueryTypeSentTransaction.hpp>
+#include <tgbm/api/types/WidgetQueryWallet.hpp>
+#include <tgbm/api/types/WidgetQuery.hpp>
+#include <tgbm/api/types/SharedWidgetQuery.hpp>
 #include <tgbm/api/types/ForceReply.hpp>
 #include <tgbm/api/types/Community.hpp>
 #include <tgbm/api/types/ChatPhoto.hpp>
@@ -155,7 +166,19 @@
 #include <tgbm/api/types/BusinessOpeningHoursInterval.hpp>
 #include <tgbm/api/types/BusinessOpeningHours.hpp>
 #include <tgbm/api/types/UserRating.hpp>
-#include <tgbm/api/types/StoryAreaPosition.hpp>
+#include <tgbm/api/types/AreaPosition.hpp>
+#include <tgbm/api/types/TonNft.hpp>
+#include <tgbm/api/types/TonNftAttribute.hpp>
+#include <tgbm/api/types/TonWalletCardSticker.hpp>
+#include <tgbm/api/types/TonWalletCard.hpp>
+#include <tgbm/api/types/EmojiType.hpp>
+#include <tgbm/api/types/EmojiTypeEmoji.hpp>
+#include <tgbm/api/types/EmojiTypeCustomEmoji.hpp>
+#include <tgbm/api/types/ChatShareTheme.hpp>
+#include <tgbm/api/types/ChatShareThemeEmoji.hpp>
+#include <tgbm/api/types/ChatShareThemeUniqueGift.hpp>
+#include <tgbm/api/types/ChatShareThemeBackdrops.hpp>
+#include <tgbm/api/types/ChatShareThemeBackdrop.hpp>
 #include <tgbm/api/types/LocationAddress.hpp>
 #include <tgbm/api/types/StoryAreaType.hpp>
 #include <tgbm/api/types/StoryAreaTypeLocation.hpp>
@@ -264,6 +287,7 @@
 #include <tgbm/api/types/RichTextEmailAddress.hpp>
 #include <tgbm/api/types/RichTextPhoneNumber.hpp>
 #include <tgbm/api/types/RichTextBankCardNumber.hpp>
+#include <tgbm/api/types/RichTextTonAddress.hpp>
 #include <tgbm/api/types/RichTextMention.hpp>
 #include <tgbm/api/types/RichTextHashtag.hpp>
 #include <tgbm/api/types/RichTextCashtag.hpp>
@@ -357,6 +381,8 @@
 #include <tgbm/api/types/InputVenueMessageContent.hpp>
 #include <tgbm/api/types/InputContactMessageContent.hpp>
 #include <tgbm/api/types/InputInvoiceMessageContent.hpp>
+#include <tgbm/api/types/InputWidgetMessageContent.hpp>
+#include <tgbm/api/types/InputSharedWidgetMessageContent.hpp>
 #include <tgbm/api/types/ChosenInlineResult.hpp>
 #include <tgbm/api/types/LabeledPrice.hpp>
 #include <tgbm/api/types/Invoice.hpp>

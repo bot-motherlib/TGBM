@@ -6,7 +6,7 @@ namespace tgbm::api {
 
 /*Describes a story area containing weather information. Currently, a story can have up to 3 weather areas.*/
 struct StoryAreaTypeWeather {
-  /* Temperature, in degree Celsius */
+  /* Temperature, in degrees Celsius */
   Double temperature;
   /* Emoji representing the weather */
   String emoji;

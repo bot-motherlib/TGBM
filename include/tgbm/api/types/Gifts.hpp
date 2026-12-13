@@ -4,7 +4,7 @@
 
 namespace tgbm::api {
 
-/*This object represent a list of gifts.*/
+/*This object represents a list of gifts.*/
 struct Gifts {
   /* The list of gifts */
   arrayof<Gift> gifts;

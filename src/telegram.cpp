@@ -232,6 +232,29 @@ dd::task<Message> telegram::sendVideoNote(api::send_video_note_request request, 
   co_return dd::rvo;
 }
 
+dd::task<Message> telegram::sendWidget(api::send_widget_request request, deadline_t deadline) const {
+  Message& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("sendWidget request ended with error, status: {}, description: {}", err.status,
+                   err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
+dd::task<Message> telegram::sendSharedWidget(api::send_shared_widget_request request,
+                                             deadline_t deadline) const {
+  Message& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("sendSharedWidget request ended with error, status: {}, description: {}", err.status,
+                   err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
 dd::task<Message> telegram::sendPaidMedia(api::send_paid_media_request request, deadline_t deadline) const {
   Message& result = co_await dd::this_coro::return_place;
   reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
@@ -767,6 +790,18 @@ dd::task<ChatMember> telegram::getChatMember(api::get_chat_member_request reques
   co_return dd::rvo;
 }
 
+dd::task<ChatShareThemeBackdrops> telegram::getChatShareThemeBackdrops(deadline_t deadline) const {
+  ChatShareThemeBackdrops& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(api::get_chat_share_theme_backdrops_request{}, client, bottoken,
+                                            result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("getChatShareThemeBackdrops request ended with error, status: {}, description: {}",
+                   err.status, err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
 dd::task<arrayof<Message>> telegram::getUserPersonalChatMessages(
     api::get_user_personal_chat_messages_request request, deadline_t deadline) const {
   arrayof<Message>& result = co_await dd::this_coro::return_place;
@@ -969,6 +1004,18 @@ dd::task<bool> telegram::answerCallbackQuery(api::answer_callback_query_request 
   co_return dd::rvo;
 }
 
+dd::task<bool> telegram::answerWidgetQuery(api::answer_widget_query_request request,
+                                           deadline_t deadline) const {
+  bool& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("answerWidgetQuery request ended with error, status: {}, description: {}", err.status,
+                   err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
 dd::task<SentGuestMessage> telegram::answerGuestQuery(api::answer_guest_query_request request,
                                                       deadline_t deadline) const {
   SentGuestMessage& result = co_await dd::this_coro::return_place;
@@ -1048,6 +1095,17 @@ dd::task<bool> telegram::setManagedBotAccessSettings(api::set_managed_bot_access
   if (err) [[unlikely]] {
     TGBM_LOG_ERROR("setManagedBotAccessSettings request ended with error, status: {}, description: {}",
                    err.status, err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
+dd::task<bool> telegram::setMySettings(api::set_my_settings_request request, deadline_t deadline) const {
+  bool& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("setMySettings request ended with error, status: {}, description: {}", err.status,
+                   err.description.str());
     handle_telegram_http_status(err.status);
   }
   co_return dd::rvo;
@@ -1465,6 +1523,18 @@ dd::task<OwnedGifts> telegram::getChatGifts(api::get_chat_gifts_request request,
   co_return dd::rvo;
 }
 
+dd::task<UniqueGift> telegram::getUniqueGift(api::get_unique_gift_request request,
+                                             deadline_t deadline) const {
+  UniqueGift& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("getUniqueGift request ended with error, status: {}, description: {}", err.status,
+                   err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
 dd::task<bool> telegram::convertGiftToStars(api::convert_gift_to_stars_request request,
                                             deadline_t deadline) const {
   bool& result = co_await dd::this_coro::return_place;
@@ -1494,6 +1564,18 @@ dd::task<bool> telegram::transferGift(api::transfer_gift_request request, deadli
   if (err) [[unlikely]] {
     TGBM_LOG_ERROR("transferGift request ended with error, status: {}, description: {}", err.status,
                    err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
+dd::task<bool> telegram::deleteBusinessAccountGift(api::delete_business_account_gift_request request,
+                                                   deadline_t deadline) const {
+  bool& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("deleteBusinessAccountGift request ended with error, status: {}, description: {}",
+                   err.status, err.description.str());
     handle_telegram_http_status(err.status);
   }
   co_return dd::rvo;
@@ -1645,6 +1727,30 @@ dd::task<Message> telegram::editMessageChecklist(api::edit_message_checklist_req
   reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
   if (err) [[unlikely]] {
     TGBM_LOG_ERROR("editMessageChecklist request ended with error, status: {}, description: {}", err.status,
+                   err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
+dd::task<bool> telegram::editMessageWidgetData(api::edit_message_widget_data_request request,
+                                               deadline_t deadline) const {
+  bool& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("editMessageWidgetData request ended with error, status: {}, description: {}", err.status,
+                   err.description.str());
+    handle_telegram_http_status(err.status);
+  }
+  co_return dd::rvo;
+}
+
+dd::task<bool> telegram::editSharedWidgetData(api::edit_shared_widget_data_request request,
+                                              deadline_t deadline) const {
+  bool& result = co_await dd::this_coro::return_place;
+  reqerr_t err = co_await api::send_request(request, client, bottoken, result, deadline);
+  if (err) [[unlikely]] {
+    TGBM_LOG_ERROR("editSharedWidgetData request ended with error, status: {}, description: {}", err.status,
                    err.description.str());
     handle_telegram_http_status(err.status);
   }

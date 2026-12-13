@@ -27,7 +27,7 @@ struct get_business_account_gifts_request {
   optional<bool> exclude_from_blockchain;
   /* Pass True to sort results by gift price instead of send date. Sorting is applied before pagination. */
   optional<bool> sort_by_price;
-  /* Offset of the first entry to return as received from the previous request; use empty string to get the
+  /* Offset of the first entry to return as received from the previous request; use an empty string to get the
    * first chunk of results */
   optional<String> offset;
   /* The maximum number of gifts to be returned; 1-100. Defaults to 100. */

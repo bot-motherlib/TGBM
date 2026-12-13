@@ -40,7 +40,7 @@ dd::task<void> download_audio(tgbm::bot& bot, int64_t chatid, std::string fileid
     co_return;
   }
   auto msg = co_await bot.api.sendVoice(
-      {.chat_id = chatid, .voice = tgbm::api::InputFile::from_file(p.string(), "audio/ogg")});
+      {.voice = tgbm::api::InputFile::from_file(p.string(), "audio/ogg"), .chat_id = chatid});
   std::filesystem::remove(p);
 }
 
@@ -55,7 +55,7 @@ dd::job start_main_task(tgbm::bot& bot) try {
       download_audio(bot, m->chat->id, m->voice->file_id).start_and_detach();
     else {
       fmt::println("user wrote {}", m->text.value_or("<notext>"));
-      bot.api.sendMessage({.chat_id = m->chat->id, .text = "your message is: " + m->text.value()})
+      bot.api.sendMessage({.text = "your message is: " + m->text.value(), .chat_id = m->chat->id})
           .start_and_detach();
     }
   }
@@ -95,10 +95,10 @@ int main() try {
   assert(bot.get_token() == token);
   bot.commands.add("stop", [&bot](tgbm::api::Message&&) { bot.stop(); });
   bot.commands.add("send_file", [&bot](const tgbm::api::Message message) {
-    bot.api.sendDocument({.chat_id = message.chat->id, .document = test_small_file()}).start_and_detach();
+    bot.api.sendDocument({.document = test_small_file(), .chat_id = message.chat->id}).start_and_detach();
   });
   bot.commands.add("send_big_file", [&bot](tgbm::api::Message&& message) {
-    bot.api.sendDocument({.chat_id = message.chat->id, .document = test_big_file()}).start_and_detach();
+    bot.api.sendDocument({.document = test_big_file(), .chat_id = message.chat->id}).start_and_detach();
   });
 
   // tests waiters queue

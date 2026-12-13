@@ -490,7 +490,7 @@ def generate_all_fwd_and_all_types_hdrs(outdir: str):
                 print(f'struct {t};', file=out)
         print('using MaybeInaccessibleMessage = Message;', file=out)
         # InputMessageContent
-        print('using InputMessageContent = oneof<InputTextMessageContent, InputRichMessageContent, InputLocationMessageContent, InputVenueMessageContent, InputContactMessageContent, InputInvoiceMessageContent>;', file=out)
+        print('using InputMessageContent = oneof<InputTextMessageContent, InputRichMessageContent, InputLocationMessageContent, InputVenueMessageContent, InputContactMessageContent, InputInvoiceMessageContent, InputWidgetMessageContent, InputSharedWidgetMessageContent>;', file=out)
         print('\n} // namespace tgbm::api', file=out)
 
     # all.hpp

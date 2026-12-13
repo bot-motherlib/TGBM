@@ -12,10 +12,11 @@ struct ChosenInlineResult {
   box<User> from;
   /* The query that was used to obtain the result */
   String query;
-  /* Optional. Sender location, only for bots that require user location */
+  /* Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the
+   * parameter needs_inline_query_location of the method setMySettings */
   box<Location> location;
   /* Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached
-   * to the message. Will be also received in callback queries and can be used to edit the message. */
+   * to the message. Will also be received in callback queries and can be used to edit the message. */
   optional<String> inline_message_id;
 
   consteval static bool is_mandatory_field(std::string_view name) {

@@ -6,8 +6,8 @@
 namespace tgbm::api {
 
 struct get_my_default_administrator_rights_request {
-  /* Pass True to get default administrator rights of the bot in channels. Otherwise, default administrator
-   * rights of the bot for groups and supergroups will be returned. */
+  /* Pass True to get the default administrator rights of the bot in channels. Otherwise, the default
+   * administrator rights of the bot for groups and supergroups will be returned. */
   optional<bool> for_channels;
 
   using return_type = ChatAdministratorRights;

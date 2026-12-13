@@ -10,20 +10,20 @@
 namespace tgbm::api {
 
 struct send_live_photo_request {
-  /* Unique identifier for the target chat or username of the target channel (in the format @channelusername)
-   */
-  int_or_str chat_id;
   /* Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size.
    * Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a
    * new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is
    * currently unsupported. */
   file_or_str live_photo;
   /* The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers
-   * (recommended) or upload a new video using multipart/form-data. More information on Sending Files ».
+   * (recommended) or upload a new photo using multipart/form-data. More information on Sending Files ».
    * Sending live photos by a URL is currently unsupported. */
   file_or_str photo;
   /* Unique identifier of the business connection on behalf of which the message will be sent */
   optional<String> business_connection_id;
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
+   * @username; required unless the message is sent as an ephemeral reply to a callback query */
+  optional<int_or_str> chat_id;
   /* Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private
    * chats of bots with forum topic mode enabled only */
   optional<Integer> message_thread_id;
@@ -32,17 +32,17 @@ struct send_live_photo_request {
   optional<Integer> direct_messages_topic_id;
   /* A JSON-serialized object containing the parameters of the ephemeral message to send */
   box<EphemeralMessageParameters> ephemeral_message_parameters;
-  /* Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities
-   * parsing */
+  /* Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after
+   * entities parsing */
   optional<String> caption;
-  /* Mode for parsing entities in the video caption. See formatting options for more details. */
+  /* Mode for parsing entities in the live photo caption. See formatting options for more details. */
   optional<String> parse_mode;
   /* A JSON-serialized list of special entities that appear in the caption, which can be specified instead of
    * parse_mode */
   optional<arrayof<MessageEntity>> caption_entities;
   /* Pass True if the caption must be shown above the message media */
   optional<bool> show_caption_above_media;
-  /* Pass True if the video needs to be covered with a spoiler animation */
+  /* Pass True if the live photo needs to be covered with a spoiler animation */
   optional<bool> has_spoiler;
   /* Sends the message silently. Users will receive a notification with no sound. */
   optional<bool> disable_notification;
@@ -71,7 +71,8 @@ struct send_live_photo_request {
   void fill_nonfile_args(auto& body) const {
     if (business_connection_id)
       body.arg("business_connection_id", *business_connection_id);
-    body.arg("chat_id", chat_id);
+    if (chat_id)
+      body.arg("chat_id", *chat_id);
     if (message_thread_id)
       body.arg("message_thread_id", *message_thread_id);
     if (direct_messages_topic_id)

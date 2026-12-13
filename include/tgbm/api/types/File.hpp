@@ -15,7 +15,7 @@ struct File {
   String file_unique_id;
   /* Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have
    * difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit
-   * integer or double-precision float type are safe for storing this value. */
+   * integer or double-precision float type is safe for storing this value. */
   optional<Integer> file_size;
   /* Optional. File path. Use https://api.telegram.org/file/bot<token>/<file_path> to get the file. */
   optional<String> file_path;

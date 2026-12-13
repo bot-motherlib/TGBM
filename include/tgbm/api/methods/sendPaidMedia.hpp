@@ -10,7 +10,7 @@
 namespace tgbm::api {
 
 struct send_paid_media_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
    * @username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the
    * chat's balance. Otherwise, they will be credited to the bot's balance. */
   int_or_str chat_id;
@@ -26,7 +26,7 @@ struct send_paid_media_request {
   /* Identifier of the direct messages topic to which the message will be sent; required if the message is
    * sent to a direct messages chat */
   optional<Integer> direct_messages_topic_id;
-  /* Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your
+  /* Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your
    * internal processes. */
   optional<String> payload;
   /* Media caption, 0-1024 characters after entities parsing */

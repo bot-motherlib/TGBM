@@ -14,7 +14,7 @@ struct get_updates_request {
   optional<Integer> offset;
   /* Limits the number of updates to be retrieved. Values between 1-100 are accepted. Defaults to 100. */
   optional<Integer> limit;
-  /* Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short
+  /* Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short
    * polling should be used for testing purposes only. */
   optional<Integer> timeout;
   /* A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message",

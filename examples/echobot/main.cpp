@@ -19,7 +19,7 @@ dd::task<void> start_main_task(tgbm::bot& bot) {
     if (!m || !m->text)
       continue;
     fmt::println("user wrote {}", *m->text);
-    bot.api.sendMessage({.chat_id = m->chat->id, .text = "your message is: " + m->text.value()})
+    bot.api.sendMessage({.text = "your message is: " + m->text.value(), .chat_id = m->chat->id})
         .start_and_detach();
   }
 }

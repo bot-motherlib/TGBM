@@ -9,15 +9,15 @@
 namespace tgbm::api {
 
 struct send_contact_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
-   * @username */
-  int_or_str chat_id;
   /* Contact's phone number */
   String phone_number;
   /* Contact's first name */
   String first_name;
   /* Unique identifier of the business connection on behalf of which the message will be sent */
   optional<String> business_connection_id;
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
+   * @username; required unless the message is sent as an ephemeral reply to a callback query */
+  optional<int_or_str> chat_id;
   /* Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private
    * chats of bots with forum topic mode enabled only */
   optional<Integer> message_thread_id;
@@ -57,7 +57,8 @@ struct send_contact_request {
   void fill_nonfile_args(auto& body) const {
     if (business_connection_id)
       body.arg("business_connection_id", *business_connection_id);
-    body.arg("chat_id", chat_id);
+    if (chat_id)
+      body.arg("chat_id", *chat_id);
     if (message_thread_id)
       body.arg("message_thread_id", *message_thread_id);
     if (direct_messages_topic_id)

@@ -96,6 +96,10 @@ G_OPERATION_TO_RESULT = {
     'answerGuestQuery': 'SentGuestMessage',
     'getManagedBotAccessSettings': 'BotAccessSettings',
     'sendRichMessage': MSG,
+    'sendWidget': MSG,
+    'sendSharedWidget': MSG,
+    'getChatShareThemeBackdrops': 'ChatShareThemeBackdrops',
+    'getUniqueGift': 'UniqueGift',
 }
 
 # loads TG api (html)

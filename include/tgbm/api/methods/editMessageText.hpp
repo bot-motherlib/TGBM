@@ -13,7 +13,7 @@ struct edit_message_text_request {
   /* Unique identifier of the business connection on behalf of which the message to be edited was sent */
   optional<String> business_connection_id;
   /* Required if inline_message_id is not specified. Unique identifier for the target chat or username of the
-   * target bot, supergroup or channel in the format @username. */
+   * target bot, supergroup, or channel in the format @username. */
   optional<int_or_str> chat_id;
   /* Required if inline_message_id is not specified. Identifier of the message to edit. */
   optional<Integer> message_id;
@@ -30,7 +30,7 @@ struct edit_message_text_request {
   /* Link preview generation options for the message */
   box<LinkPreviewOptions> link_preview_options;
   /* New rich content of the message; required if text isn't specified. Direct upload of new files and
-   * explicit upload of files by a URL isn't supported when an inline message is edited. */
+   * explicit upload of files by a URL aren't supported when an inline message is edited. */
   box<InputRichMessage> rich_message;
   /* A JSON-serialized object for an inline keyboard */
   box<InlineKeyboardMarkup> reply_markup;

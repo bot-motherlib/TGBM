@@ -10,7 +10,7 @@
 namespace tgbm::api {
 
 struct send_poll_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
    * @username. Polls can't be sent to channel direct messages chats. */
   int_or_str chat_id;
   /* Poll question, 1-300 characters */
@@ -34,8 +34,8 @@ struct send_poll_request {
   optional<String> type;
   /* Pass True if the poll allows multiple answers, defaults to False */
   optional<bool> allows_multiple_answers;
-  /* Pass True if the poll allows to change chosen answer options, defaults to False for quizzes and to True
-   * for regular polls */
+  /* Pass True if the poll allows changing the chosen answer options, defaults to False for quizzes and to
+   * True for regular polls */
   optional<bool> allows_revoting;
   /* Pass True if the poll options must be shown in random order */
   optional<bool> shuffle_options;

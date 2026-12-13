@@ -10,15 +10,15 @@
 namespace tgbm::api {
 
 struct send_animation_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
-   * @username */
-  int_or_str chat_id;
   /* Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers
    * (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload
    * a new animation using multipart/form-data. More information on Sending Files » */
   file_or_str animation;
   /* Unique identifier of the business connection on behalf of which the message will be sent */
   optional<String> business_connection_id;
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
+   * @username; required unless the message is sent as an ephemeral reply to a callback query */
+  optional<int_or_str> chat_id;
   /* Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private
    * chats of bots with forum topic mode enabled only */
   optional<Integer> message_thread_id;
@@ -36,11 +36,11 @@ struct send_animation_request {
   /* Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side.
    * The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height
    * should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be
-   * reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the
+   * reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the
    * thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending
    * Files » */
   optional<file_or_str> thumbnail;
-  /* Animation caption (may also be used when resending animation by file_id), 0-1024 characters after
+  /* Animation caption (may also be used when resending animations by file_id), 0-1024 characters after
    * entities parsing */
   optional<String> caption;
   /* Mode for parsing entities in the animation caption. See formatting options for more details. */
@@ -79,7 +79,8 @@ struct send_animation_request {
   void fill_nonfile_args(auto& body) const {
     if (business_connection_id)
       body.arg("business_connection_id", *business_connection_id);
-    body.arg("chat_id", chat_id);
+    if (chat_id)
+      body.arg("chat_id", *chat_id);
     if (message_thread_id)
       body.arg("message_thread_id", *message_thread_id);
     if (direct_messages_topic_id)

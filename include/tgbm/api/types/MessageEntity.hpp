@@ -8,18 +8,19 @@ namespace tgbm::api {
 struct MessageEntity {
   /* Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or
    * #hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url”
-   * (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bold”
-   * (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text),
-   * “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote”
-   * (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link”
-   * (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline
-   * custom emoji stickers), or “date_time” (for formatted date and time). */
+   * (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123),
+   * “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (bold text),
+   * “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler”
+   * (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block
+   * quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs),
+   * “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or
+   * “date_time” (for formatted date and time). */
   String type;
   /* Offset in UTF-16 code units to the start of the entity */
   Integer offset;
   /* Length of the entity in UTF-16 code units */
   Integer length;
-  /* Optional. For “text_link” only, URL that will be opened after user taps on the text */
+  /* Optional. For “text_link” only, URL that will be opened after the user taps on the text */
   optional<String> url;
   /* Optional. For “text_mention” only, the mentioned user */
   box<User> user;
