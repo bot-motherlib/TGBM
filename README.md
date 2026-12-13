@@ -4,7 +4,7 @@
   <h1><code>TGBM</code></h1>
 </div>
 
-![supported api version](https://img.shields.io/badge/%20API%20version-%2010.3%20-brightgreen)
+![supported api version](https://img.shields.io/badge/%20API%20version-%2010.5%20-brightgreen)
 [![build and test](
 https://github.com/bot-motherlib/TGBM/actions/workflows/CI_ubuntu.yaml/badge.svg?branch=master)](
 https://github.com/bot-motherlib/TGBM/actions/workflows/CI_ubuntu.yaml)
@@ -82,8 +82,8 @@ dd::task<void> coro_main(tgbm::bot& bot) {
       continue;
 
     co_await bot.api.sendMessage({
-        .chat_id = m->chat->id,
         .text = *m->text,
+        .chat_id = m->chat->id,
     });
   }
 }

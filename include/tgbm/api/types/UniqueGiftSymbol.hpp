@@ -10,7 +10,7 @@ struct UniqueGiftSymbol {
   String name;
   /* The sticker that represents the unique gift */
   box<Sticker> sticker;
-  /* The number of unique gifts that receive this model for every 1000 gifts upgraded */
+  /* The number of unique gifts that receive this symbol for every 1000 gifts upgraded */
   Integer rarity_per_mille;
 
   consteval static bool is_mandatory_field(std::string_view name) {

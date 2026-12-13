@@ -32,8 +32,8 @@ static dd::task<void> answer_query(tgbm::bot& bot, tgbm::api::CallbackQuery q) {
     id = q.message->chat->id;
 
   Message sended = co_await bot.api.sendMessage({
-      .chat_id = id,
       .text = fmt::format("your answer is {}", q.data.value_or("<nothing>")),
+      .chat_id = id,
   });
   fmt::println("user receives: {}", sended);
 }
@@ -63,8 +63,8 @@ int main() {
 
   bot.commands.add("get_keyboard", [&bot](tgbm::api::Message&& m) {
     dd::task sendmsg = bot.api.sendMessage({
-        .chat_id = m.chat->id,
         .text = "yes or no?",
+        .chat_id = m.chat->id,
         .reply_markup = make_inline_keyboard(),
     });
     sendmsg.start_and_detach();

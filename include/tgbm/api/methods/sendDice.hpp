@@ -8,7 +8,7 @@
 namespace tgbm::api {
 
 struct send_dice_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
    * @username */
   int_or_str chat_id;
   /* Unique identifier of the business connection on behalf of which the message will be sent */

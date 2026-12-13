@@ -9,7 +9,7 @@ namespace tgbm::api {
 struct ManagedBotUpdated {
   /* User that created the bot */
   box<User> user;
-  /* Information about the bot. Token of the bot can be fetched using the method getManagedBotToken. */
+  /* Information about the bot. The token of the bot can be fetched using the method getManagedBotToken. */
   box<User> bot;
 
   consteval static bool is_mandatory_field(std::string_view name) {

@@ -26,7 +26,7 @@ struct GiveawayWinners {
   optional<Integer> premium_subscription_month_count;
   /* Optional. Number of undistributed prizes */
   optional<Integer> unclaimed_prize_count;
-  /* Optional. Description of additional giveaway prize */
+  /* Optional. Description of an additional giveaway prize */
   optional<String> prize_description;
   /* Optional. True, if only users who had joined the chats after the giveaway started were eligible to win */
   optional<True> only_new_members;

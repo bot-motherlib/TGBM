@@ -9,15 +9,15 @@
 namespace tgbm::api {
 
 struct send_video_note_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
-   * @username */
-  int_or_str chat_id;
   /* Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers
    * (recommended) or upload a new video using multipart/form-data. More information on Sending Files ».
    * Sending video notes by a URL is currently unsupported. */
   file_or_str video_note;
   /* Unique identifier of the business connection on behalf of which the message will be sent */
   optional<String> business_connection_id;
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
+   * @username; required unless the message is sent as an ephemeral reply to a callback query */
+  optional<int_or_str> chat_id;
   /* Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private
    * chats of bots with forum topic mode enabled only */
   optional<Integer> message_thread_id;
@@ -33,7 +33,7 @@ struct send_video_note_request {
   /* Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side.
    * The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height
    * should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be
-   * reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the
+   * reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the
    * thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending
    * Files » */
   optional<file_or_str> thumbnail;
@@ -64,7 +64,8 @@ struct send_video_note_request {
   void fill_nonfile_args(auto& body) const {
     if (business_connection_id)
       body.arg("business_connection_id", *business_connection_id);
-    body.arg("chat_id", chat_id);
+    if (chat_id)
+      body.arg("chat_id", *chat_id);
     if (message_thread_id)
       body.arg("message_thread_id", *message_thread_id);
     if (direct_messages_topic_id)

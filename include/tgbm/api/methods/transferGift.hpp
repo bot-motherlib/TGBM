@@ -7,9 +7,10 @@ namespace tgbm::api {
 struct transfer_gift_request {
   /* Unique identifier of the business connection */
   String business_connection_id;
-  /* Unique identifier of the regular gift that should be transferred */
+  /* Unique identifier of the unique gift that should be transferred */
   String owned_gift_id;
-  /* Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours. */
+  /* Unique identifier of the chat which will own the gift. The chat must have been active in the last 24
+   * hours. */
   Integer new_owner_chat_id;
   /* The amount of Telegram Stars that will be paid for the transfer from the business account balance. If
    * positive, then the can_transfer_stars business bot right is required. */

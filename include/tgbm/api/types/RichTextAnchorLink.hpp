@@ -8,7 +8,8 @@ namespace tgbm::api {
 struct RichTextAnchorLink {
   /* The link text */
   box<RichText> text;
-  /* The name of the anchor. If the name is empty, then the link brings back to the top of the message. */
+  /* The name of the anchor. If the name is empty, then the link brings the user back to the top of the
+   * message. */
   String anchor_name;
 
   consteval static bool is_mandatory_field(std::string_view name) {

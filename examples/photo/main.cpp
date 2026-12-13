@@ -28,8 +28,8 @@ int main() {
   bot.commands.add("send_cat", [&bot](tgbm::api::Message&& msg) {
     bot.api
         .sendPhoto({
-            .chat_id = msg.chat->id,
             .photo = tgbm::api::InputFile::from_file(EXAMPLE_PHOTO_PATH, "image/jpeg"),
+            .chat_id = msg.chat->id,
         })
         .start_and_detach();
   });

@@ -14,7 +14,7 @@ struct edit_message_live_location_request {
   /* Unique identifier of the business connection on behalf of which the message to be edited was sent */
   optional<String> business_connection_id;
   /* Required if inline_message_id is not specified. Unique identifier for the target chat or username of the
-   * target bot, supergroup or channel in the format @username. */
+   * target bot, supergroup, or channel in the format @username. */
   optional<int_or_str> chat_id;
   /* Required if inline_message_id is not specified. Identifier of the message to edit. */
   optional<Integer> message_id;

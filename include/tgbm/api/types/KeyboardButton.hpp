@@ -59,7 +59,8 @@ struct KeyboardButton {
     k_request_chat,
     /* Optional. If specified, pressing the button will ask the user to create and share a bot that will be
        managed by the current bot. Available for bots that enabled management of other bots in the @BotFather
-       Mini App. Available in private chats only. */
+       Mini App or using the parameter can_manage_bots of the method setMySettings. Available in private chats
+       only. */
     k_request_managed_bot,
     /* Optional. If specified, the user will be asked to create a poll and send it to the bot when the button
        is pressed. Available in private chats only. */

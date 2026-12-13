@@ -7,7 +7,7 @@ namespace tgbm::api {
 /*Describes a clickable area on a story media.*/
 struct StoryArea {
   /* Position of the area */
-  box<StoryAreaPosition> position;
+  box<AreaPosition> position;
   /* Type of the area */
   box<StoryAreaType> type;
 

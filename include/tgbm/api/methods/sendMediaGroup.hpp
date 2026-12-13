@@ -8,7 +8,7 @@
 namespace tgbm::api {
 
 struct send_media_group_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
    * @username */
   int_or_str chat_id;
   /* A JSON-serialized Array describing messages to be sent, must include 2-10 items */

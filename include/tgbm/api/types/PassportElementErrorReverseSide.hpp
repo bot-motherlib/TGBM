@@ -5,7 +5,7 @@
 namespace tgbm::api {
 
 /*Represents an issue with the reverse side of a document. The error is considered resolved when the file with
- * reverse side of the document changes.*/
+ * the reverse side of the document changes.*/
 struct PassportElementErrorReverseSide {
   /* The section of the user's Telegram Passport which has the issue, one of “driver_license”, “identity_card”
    */

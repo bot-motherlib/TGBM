@@ -27,7 +27,7 @@ struct ChatMemberRestricted {
   bool can_send_voice_notes;
   /* True, if the user is allowed to send polls and checklists */
   bool can_send_polls;
-  /* True, if the user is allowed to send animations, games, stickers and use inline bots */
+  /* True, if the user is allowed to send animations, games, stickers, widgets and use inline bots */
   bool can_send_other_messages;
   /* True, if the user is allowed to add web page previews to their messages */
   bool can_add_web_page_previews;

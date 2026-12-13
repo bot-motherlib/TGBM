@@ -15,7 +15,8 @@ struct Location {
   /* Optional. Time relative to the message sending date, during which the location can be updated; in
    * seconds. For active live locations only. */
   optional<Integer> live_period;
-  /* Optional. The direction in which user is moving, in degrees; 1-360. For active live locations only. */
+  /* Optional. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
+   */
   optional<Integer> heading;
   /* Optional. The maximum distance for proximity alerts about approaching another chat member, in meters. For
    * sent live locations only. */

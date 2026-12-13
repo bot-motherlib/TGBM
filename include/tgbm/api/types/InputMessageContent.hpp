@@ -7,6 +7,8 @@
 #include <tgbm/api/types/InputVenueMessageContent.hpp>
 #include <tgbm/api/types/InputContactMessageContent.hpp>
 #include <tgbm/api/types/InputInvoiceMessageContent.hpp>
+#include <tgbm/api/types/InputWidgetMessageContent.hpp>
+#include <tgbm/api/types/InputSharedWidgetMessageContent.hpp>
 
 namespace tgbm::api {
 
@@ -14,6 +16,7 @@ namespace tgbm::api {
  * currently support the following types:*/
 using InputMessageContent =
     oneof<InputTextMessageContent, InputRichMessageContent, InputLocationMessageContent,
-          InputVenueMessageContent, InputContactMessageContent, InputInvoiceMessageContent>;
+          InputVenueMessageContent, InputContactMessageContent, InputInvoiceMessageContent,
+          InputWidgetMessageContent, InputSharedWidgetMessageContent>;
 
 }  // namespace tgbm::api

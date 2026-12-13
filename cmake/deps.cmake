@@ -62,7 +62,7 @@ find_package(Threads REQUIRED)
 CPMAddPackage(
   NAME TELEGRAM_BOT_API_HTML
   GIT_REPOSITORY https://github.com/kelbon/telegram_bot_api_html
-  GIT_TAG v10.3f # last supported api
+  GIT_TAG v10.5 # last supported api
   DOWNLOAD_ONLY YES
 )
 

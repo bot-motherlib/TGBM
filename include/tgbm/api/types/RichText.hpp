@@ -18,6 +18,7 @@
 #include <tgbm/api/types/RichTextEmailAddress.hpp>
 #include <tgbm/api/types/RichTextPhoneNumber.hpp>
 #include <tgbm/api/types/RichTextBankCardNumber.hpp>
+#include <tgbm/api/types/RichTextTonAddress.hpp>
 #include <tgbm/api/types/RichTextMention.hpp>
 #include <tgbm/api/types/RichTextHashtag.hpp>
 #include <tgbm/api/types/RichTextCashtag.hpp>
@@ -36,9 +37,9 @@ struct RichText {
   oneof<RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler,
         RichTextDateTime, RichTextTextMention, RichTextSubscript, RichTextSuperscript, RichTextMarked,
         RichTextCode, RichTextCustomEmoji, RichTextMathematicalExpression, RichTextUrl, RichTextEmailAddress,
-        RichTextPhoneNumber, RichTextBankCardNumber, RichTextMention, RichTextHashtag, RichTextCashtag,
-        RichTextBotCommand, RichTextButton, RichTextAnchor, RichTextAnchorLink, RichTextReference,
-        RichTextReferenceLink>
+        RichTextPhoneNumber, RichTextBankCardNumber, RichTextTonAddress, RichTextMention, RichTextHashtag,
+        RichTextCashtag, RichTextBotCommand, RichTextButton, RichTextAnchor, RichTextAnchorLink,
+        RichTextReference, RichTextReferenceLink>
       data;
   static constexpr std::string_view discriminator = "type";
   enum struct type_e {
@@ -59,6 +60,7 @@ struct RichText {
     k_emailaddress,
     k_phonenumber,
     k_bankcardnumber,
+    k_tonaddress,
     k_mention,
     k_hashtag,
     k_cashtag,
@@ -177,6 +179,12 @@ struct RichText {
   const RichTextBankCardNumber* get_bankcardnumber() const noexcept {
     return data.get_if<RichTextBankCardNumber>();
   }
+  RichTextTonAddress* get_tonaddress() noexcept {
+    return data.get_if<RichTextTonAddress>();
+  }
+  const RichTextTonAddress* get_tonaddress() const noexcept {
+    return data.get_if<RichTextTonAddress>();
+  }
   RichTextMention* get_mention() noexcept {
     return data.get_if<RichTextMention>();
   }
@@ -250,6 +258,7 @@ struct RichText {
         .case_("email_address", type_e::k_emailaddress)
         .case_("phone_number", type_e::k_phonenumber)
         .case_("bank_card_number", type_e::k_bankcardnumber)
+        .case_("ton_address", type_e::k_tonaddress)
         .case_("mention", type_e::k_mention)
         .case_("hashtag", type_e::k_hashtag)
         .case_("cashtag", type_e::k_cashtag)
@@ -297,6 +306,8 @@ struct RichText {
       return visitor.template operator()<RichTextPhoneNumber>();
     if (val == "bank_card_number")
       return visitor.template operator()<RichTextBankCardNumber>();
+    if (val == "ton_address")
+      return visitor.template operator()<RichTextTonAddress>();
     if (val == "mention")
       return visitor.template operator()<RichTextMention>();
     if (val == "hashtag")
@@ -355,6 +366,8 @@ struct RichText {
         return "phone_number";
       case k_bankcardnumber:
         return "bank_card_number";
+      case k_tonaddress:
+        return "ton_address";
       case k_mention:
         return "mention";
       case k_hashtag:

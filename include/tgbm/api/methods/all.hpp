@@ -20,6 +20,8 @@
 #include <tgbm/api/methods/sendAnimation.hpp>
 #include <tgbm/api/methods/sendVoice.hpp>
 #include <tgbm/api/methods/sendVideoNote.hpp>
+#include <tgbm/api/methods/sendWidget.hpp>
+#include <tgbm/api/methods/sendSharedWidget.hpp>
 #include <tgbm/api/methods/sendPaidMedia.hpp>
 #include <tgbm/api/methods/sendMediaGroup.hpp>
 #include <tgbm/api/methods/sendLocation.hpp>
@@ -66,6 +68,7 @@
 #include <tgbm/api/methods/getChatAdministrators.hpp>
 #include <tgbm/api/methods/getChatMemberCount.hpp>
 #include <tgbm/api/methods/getChatMember.hpp>
+#include <tgbm/api/methods/getChatShareThemeBackdrops.hpp>
 #include <tgbm/api/methods/getUserPersonalChatMessages.hpp>
 #include <tgbm/api/methods/setChatStickerSet.hpp>
 #include <tgbm/api/methods/deleteChatStickerSet.hpp>
@@ -83,6 +86,7 @@
 #include <tgbm/api/methods/unhideGeneralForumTopic.hpp>
 #include <tgbm/api/methods/unpinAllGeneralForumTopicMessages.hpp>
 #include <tgbm/api/methods/answerCallbackQuery.hpp>
+#include <tgbm/api/methods/answerWidgetQuery.hpp>
 #include <tgbm/api/methods/answerGuestQuery.hpp>
 #include <tgbm/api/methods/getUserChatBoosts.hpp>
 #include <tgbm/api/methods/getBusinessConnection.hpp>
@@ -90,6 +94,7 @@
 #include <tgbm/api/methods/replaceManagedBotToken.hpp>
 #include <tgbm/api/methods/getManagedBotAccessSettings.hpp>
 #include <tgbm/api/methods/setManagedBotAccessSettings.hpp>
+#include <tgbm/api/methods/setMySettings.hpp>
 #include <tgbm/api/methods/setMyCommands.hpp>
 #include <tgbm/api/methods/deleteMyCommands.hpp>
 #include <tgbm/api/methods/getMyCommands.hpp>
@@ -125,9 +130,11 @@
 #include <tgbm/api/methods/getBusinessAccountGifts.hpp>
 #include <tgbm/api/methods/getUserGifts.hpp>
 #include <tgbm/api/methods/getChatGifts.hpp>
+#include <tgbm/api/methods/getUniqueGift.hpp>
 #include <tgbm/api/methods/convertGiftToStars.hpp>
 #include <tgbm/api/methods/upgradeGift.hpp>
 #include <tgbm/api/methods/transferGift.hpp>
+#include <tgbm/api/methods/deleteBusinessAccountGift.hpp>
 #include <tgbm/api/methods/postStory.hpp>
 #include <tgbm/api/methods/repostStory.hpp>
 #include <tgbm/api/methods/editStory.hpp>
@@ -141,6 +148,8 @@
 #include <tgbm/api/methods/editMessageLiveLocation.hpp>
 #include <tgbm/api/methods/stopMessageLiveLocation.hpp>
 #include <tgbm/api/methods/editMessageChecklist.hpp>
+#include <tgbm/api/methods/editMessageWidgetData.hpp>
+#include <tgbm/api/methods/editSharedWidgetData.hpp>
 #include <tgbm/api/methods/editMessageReplyMarkup.hpp>
 #include <tgbm/api/methods/stopPoll.hpp>
 #include <tgbm/api/methods/editEphemeralMessageText.hpp>

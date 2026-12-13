@@ -12,7 +12,7 @@ struct upgrade_gift_request {
   /* Pass True to keep the original gift text, sender and receiver in the upgraded gift */
   optional<bool> keep_original_details;
   /* The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If
-   * gift.prepaid_upgrade_star_count > 0, then pass 0, otherwise, the can_transfer_stars business bot right is
+   * gift.prepaid_upgrade_star_count > 0, then pass 0; otherwise, the can_transfer_stars business bot right is
    * required and gift.upgrade_star_count must be passed. */
   optional<Integer> star_count;
 

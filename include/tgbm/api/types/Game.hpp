@@ -4,7 +4,7 @@
 
 namespace tgbm::api {
 
-/*This object represents a game. Use BotFather to create and edit games, their short names will act as unique
+/*This object represents a game. Use BotFather to create and edit games; their short names will act as unique
  * identifiers.*/
 struct Game {
   /* Title of the game */

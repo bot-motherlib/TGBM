@@ -9,10 +9,10 @@ struct InputRichMessage {
   /* Optional. Content of the rich message to send described as a list of blocks */
   optional<arrayof<InputRichBlock>> blocks;
   /* Optional. Content of the rich message to send described using HTML formatting. See rich message
-   * formatting options for more details. Use media field to specify the media used in the message. */
+   * formatting options for more details. Use the media field to specify the media used in the message. */
   optional<String> html;
   /* Optional. Content of the rich message to send described using Markdown formatting. See rich message
-   * formatting options for more details. Use media field to specify the media used in the message. */
+   * formatting options for more details. Use the media field to specify the media used in the message. */
   optional<String> markdown;
   /* Optional. List of media that are specified in the markdown or html fields using tg://photo?id=,
    * tg://video?id=, tg://document?id=, and tg://audio?id= links */

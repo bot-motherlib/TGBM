@@ -8,7 +8,7 @@
 namespace tgbm::api {
 
 struct edit_message_checklist_request {
-  /* Unique identifier of the business connection on behalf of which the message will be sent */
+  /* Unique identifier of the business connection on behalf of which the message to be edited was sent */
   String business_connection_id;
   /* Unique identifier for the target chat or username of the target bot in the format @username */
   int_or_str chat_id;

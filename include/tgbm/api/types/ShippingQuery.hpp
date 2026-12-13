@@ -12,7 +12,7 @@ struct ShippingQuery {
   box<User> from;
   /* Bot-specified invoice payload */
   String invoice_payload;
-  /* User specified shipping address */
+  /* User-specified shipping address */
   box<ShippingAddress> shipping_address;
 
   consteval static bool is_mandatory_field(std::string_view name) {

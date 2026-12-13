@@ -4,10 +4,10 @@
 
 namespace tgbm::api {
 
-/*This object describes the rating of a user based on their Telegram Star spendings.*/
+/*This object describes the rating of a user based on their Telegram Star spending.*/
 struct UserRating {
   /* Current level of the user, indicating their reliability when purchasing digital goods and services. A
-   * higher level suggests a more trustworthy customer; a negative level is likely reason for concern. */
+   * higher level suggests a more trustworthy customer; a negative level is likely a reason for concern. */
   Integer level;
   /* Numerical value of the user's rating; the higher the rating, the better */
   Integer rating;

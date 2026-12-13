@@ -19,7 +19,7 @@ struct ChatInviteLink {
   bool is_revoked;
   /* Optional. Invite link name */
   optional<String> name;
-  /* Optional. Point in time (Unix timestamp) when the link will expire or has been expired */
+  /* Optional. Point in time (Unix timestamp) when the link will expire or has expired */
   optional<Integer> expire_date;
   /* Optional. The maximum number of users that can be members of the chat simultaneously after joining the
    * chat via this invite link; 1-99999 */

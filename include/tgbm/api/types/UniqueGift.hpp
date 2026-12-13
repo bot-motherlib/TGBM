@@ -25,7 +25,7 @@ struct UniqueGift {
   box<UniqueGiftColors> colors;
   /* Optional. Information about the chat that published the gift */
   box<Chat> publisher_chat;
-  /* Optional. True, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+  /* Optional. True, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
    */
   optional<True> is_premium;
   /* Optional. True, if the gift was used to craft another gift and isn't available anymore */

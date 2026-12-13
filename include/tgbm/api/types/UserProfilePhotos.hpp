@@ -4,7 +4,7 @@
 
 namespace tgbm::api {
 
-/*This object represent a user's profile pictures.*/
+/*This object represents a user's profile pictures.*/
 struct UserProfilePhotos {
   /* Total number of profile pictures the target user has */
   Integer total_count;

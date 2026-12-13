@@ -123,7 +123,10 @@ struct Message {
   box<VideoNote> video_note;
   /* Optional. Message is a voice message, information about the file */
   box<Voice> voice;
-  /* Optional. Caption for the animation, audio, document, paid media, photo, video or voice */
+  /* Optional. Message is an HTML widget, information about the widget */
+  box<Widget> widget;
+  /* Optional. Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or
+   * widget */
   optional<String> caption;
   /* Optional. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that
    * appear in the caption */
@@ -155,19 +158,19 @@ struct Message {
   box<ChatOwnerChanged> chat_owner_changed;
   /* Optional. A chat title was changed to this value */
   optional<String> new_chat_title;
-  /* Optional. A chat photo was change to this value */
+  /* Optional. A chat photo was changed to this value */
   optional<arrayof<PhotoSize>> new_chat_photo;
   /* Optional. Service message: auto-delete timer settings changed in the chat */
   box<MessageAutoDeleteTimerChanged> message_auto_delete_timer_changed;
   /* Optional. The group has been migrated to a supergroup with the specified identifier. This number may have
    * more than 32 significant bits and some programming languages may have difficulty/silent defects in
    * interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision
-   * float type are safe for storing this identifier. */
+   * float type is safe for storing this identifier. */
   optional<Integer> migrate_to_chat_id;
   /* Optional. The supergroup has been migrated from a group with the specified identifier. This number may
    * have more than 32 significant bits and some programming languages may have difficulty/silent defects in
    * interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision
-   * float type are safe for storing this identifier. */
+   * float type is safe for storing this identifier. */
   optional<Integer> migrate_from_chat_id;
   /* Optional. Specified message was pinned. Note that the Message object in this field will not contain
    * further reply_to_message fields even if it itself is a reply. */
@@ -194,7 +197,8 @@ struct Message {
   optional<String> connected_website;
   /* Optional. Service message: the user allowed the bot to write messages after adding it to the attachment
    * or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by
-   * the method requestWriteAccess */
+   * the method requestWriteAccess, or the user was invited to the private chat with the bot by the owner of
+   * the bot */
   box<WriteAccessAllowed> write_access_allowed;
   /* Optional. Telegram Passport data */
   box<PassportData> passport_data;
@@ -242,6 +246,9 @@ struct Message {
   box<ManagedBotCreated> managed_bot_created;
   /* Optional. Service message: the price for paid messages has changed in the chat */
   box<PaidMessagePriceChanged> paid_message_price_changed;
+  /* Optional. Service message: the sender of the message used a link of the other user, which allows sending
+   * messages to the user without paying Telegram Stars */
+  box<PaidMessagesWaived> paid_messages_waived;
   /* Optional. Service message: answer option was added to a poll */
   box<PollOptionAdded> poll_option_added;
   /* Optional. Service message: answer option was deleted from a poll */
@@ -256,6 +263,8 @@ struct Message {
   box<SuggestedPostPaid> suggested_post_paid;
   /* Optional. Service message: payment for a suggested post was refunded */
   box<SuggestedPostRefunded> suggested_post_refunded;
+  /* Optional. Service message: a transfer with a TON wallet */
+  box<TonWalletTransfer> ton_wallet_transfer;
   /* Optional. Service message: video chat scheduled */
   box<VideoChatScheduled> video_chat_scheduled;
   /* Optional. Service message: video chat started */
@@ -282,7 +291,7 @@ struct Message {
   /* Optional. True, if the message is a paid post. Note that such posts must not be deleted for 24 hours to
    * receive the payment and can't be edited. */
   optional<True> is_paid_post;
-  /* Optional. True, if the caption must be shown above the message media */
+  /* Optional. True, if the caption must be shown above the message media or the widget */
   optional<True> show_caption_above_media;
   /* Optional. True, if the message media is covered by a spoiler animation */
   optional<True> has_media_spoiler;
@@ -291,12 +300,13 @@ struct Message {
   /* Optional. Service message: the group has been created */
   optional<True> group_chat_created;
   /* Optional. Service message: the supergroup has been created. This field can't be received in a message
-   * coming through updates, because bot can't be a member of a supergroup when it is created. It can only be
-   * found in reply_to_message if someone replies to a very first message in a directly created supergroup. */
+   * coming through updates, because a bot can't be a member of a supergroup when it is created. It can only
+   * be found in reply_to_message if someone replies to the very first message in a directly created
+   * supergroup. */
   optional<True> supergroup_chat_created;
   /* Optional. Service message: the channel has been created. This field can't be received in a message coming
-   * through updates, because bot can't be a member of a channel when it is created. It can only be found in
-   * reply_to_message if someone replies to a very first message in a channel. */
+   * through updates, because a bot can't be a member of a channel when it is created. It can only be found in
+   * reply_to_message if someone replies to the very first message in a channel. */
   optional<True> channel_chat_created;
 
   consteval static bool is_mandatory_field(std::string_view name) {

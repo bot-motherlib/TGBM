@@ -22,9 +22,9 @@ struct Poll {
   String type;
   /* True, if the poll allows multiple answers */
   bool allows_multiple_answers;
-  /* True, if the poll allows to change the chosen answer options */
+  /* True, if the poll allows changing the chosen answer options */
   bool allows_revoting;
-  /* True if voting is limited to users who have been members of the chat where the poll was originally sent
+  /* True, if voting is limited to users who have been members of the chat where the poll was originally sent
    * for more than 24 hours */
   bool members_only;
   /* Optional. Special entities that appear in the question. Currently, only custom emoji entities are allowed

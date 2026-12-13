@@ -5,8 +5,8 @@
 namespace tgbm::api {
 
 /*This object defines the criteria used to request a suitable chat. Information about the selected chat will
- * be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights
- * in the chat if appropriate. More about requesting chats ».*/
+ * be shared with the bot when the corresponding button is pressed. The bot will be granted the requested
+ * rights in the chat if appropriate. More about requesting chats ».*/
 struct KeyboardButtonRequestChat {
   /* Signed 32-bit identifier of the request, which will be received back in the ChatShared object. Must be
    * unique within the message. */

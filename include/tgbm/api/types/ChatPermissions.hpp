@@ -23,7 +23,8 @@ struct ChatPermissions {
   optional<bool> can_send_voice_notes;
   /* Optional. True, if the user is allowed to send polls and checklists */
   optional<bool> can_send_polls;
-  /* Optional. True, if the user is allowed to send animations, games, stickers and use inline bots */
+  /* Optional. True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
+   */
   optional<bool> can_send_other_messages;
   /* Optional. True, if the user is allowed to add web page previews to their messages */
   optional<bool> can_add_web_page_previews;

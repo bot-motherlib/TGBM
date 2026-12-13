@@ -6,9 +6,9 @@ namespace tgbm::api {
 
 /*This object represents a live photo.*/
 struct LivePhoto {
-  /* Identifier for the video file which can be used to download or reuse the file */
+  /* Identifier for the video file, which can be used to download or reuse the file */
   String file_id;
-  /* Unique identifier for the video file which is supposed to be the same over time and for different bots.
+  /* Unique identifier for the video file, which is supposed to be the same over time and for different bots.
    * Can't be used to download or reuse the file. */
   String file_unique_id;
   /* Video width as defined by the sender */
@@ -23,7 +23,7 @@ struct LivePhoto {
   optional<String> mime_type;
   /* Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have
    * difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit
-   * integer or double-precision float type are safe for storing this value. */
+   * integer or double-precision float type is safe for storing this value. */
   optional<Integer> file_size;
 
   consteval static bool is_mandatory_field(std::string_view name) {

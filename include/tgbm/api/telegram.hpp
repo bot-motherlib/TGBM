@@ -21,7 +21,7 @@ struct telegram {
   /* Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is
    * an update for the bot, we will send an HTTPS POST request to the specified URL, containing a
    * JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code
-   * different from 2XY), we will repeat the request and give up after a reasonable amount of attempts.
+   * different from 2XY), we will repeat the request and give up after a reasonable number of attempts.
    * Returns True on success. */
   dd::task<bool> setWebhook(api::set_webhook_request, deadline_t deadline = deadline_t::never()) const;
 
@@ -29,18 +29,19 @@ struct telegram {
    * success. */
   dd::task<bool> deleteWebhook(api::delete_webhook_request, deadline_t deadline = deadline_t::never()) const;
 
-  /* Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo
-   * object. If the bot is using getUpdates, will return an object with the url field empty. */
+  /* Use this method to get the current webhook status. Requires no parameters. On success, returns a
+   * WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty. */
   dd::task<WebhookInfo> getWebhookInfo(deadline_t deadline = deadline_t::never()) const;
 
-  /* A simple method for testing your bot's authentication token. Requires no parameters. Returns basic
-   * information about the bot in form of a User object. */
+  /* A simple method for testing your bot's authentication token. Requires no parameters. Returns information
+   * about the bot in the form of a BotFullInfo object. */
   dd::task<User> getMe(deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to log out from the cloud Bot API server before launching the bot locally. You must log
-   * out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates.
-   * After a successful call, you can immediately log in on a local server, but will not be able to log in
-   * back to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters. */
+   * out the bot before running it locally; otherwise, there is no guarantee that the bot will receive
+   * updates. After a successful call, you can immediately log in on a local server, but will not be able to
+   * log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
+   */
   dd::task<bool> logOut(deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to close the bot instance before moving it from one local server to another. You need to
@@ -65,18 +66,18 @@ struct telegram {
                                                deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages,
-   * giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the
-   * value of the field correct_option_ids is known to the bot. The method is analogous to the method
-   * forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId
-   * of the sent message on success. */
+   * giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be
+   * copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to
+   * the method forwardMessage, but the copied message doesn't have a link to the original message. Returns
+   * the MessageId of the sent message on success. */
   dd::task<MessageId> copyMessage(api::copy_message_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to copy messages of any kind. If some of the specified messages can't be found or copied,
    * they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages,
-   * and invoice messages can't be copied. A quiz poll can be copied only if the value of the field
-   * correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the
-   * copied messages don't have a link to the original message. Album grouping is kept for copied messages. On
-   * success, an Array of MessageId of the sent messages is returned. */
+   * invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the
+   * field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but
+   * the copied messages don't have a link to the original message. Album grouping is kept for copied
+   * messages. On success, an Array of MessageId of the sent messages is returned. */
   dd::task<arrayof<MessageId>> copyMessages(api::copy_messages_request,
                                             deadline_t deadline = deadline_t::never()) const;
 
@@ -89,20 +90,20 @@ struct telegram {
 
   /* Use this method to send audio files, if you want Telegram clients to display them in the music player.
    * Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can
-   * currently send audio files of up to 50 MB in size, this limit may be changed in the future. */
+   * currently send audio files of up to 50 MB in size; this limit may be changed in the future. */
   dd::task<Message> sendAudio(api::send_audio_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to send general files. On success, the sent Message is returned. Bots can currently send
-   * files of any type of up to 50 MB in size, this limit may be changed in the future. */
+   * files of any type of up to 50 MB in size; this limit may be changed in the future. */
   dd::task<Message> sendDocument(api::send_document_request, deadline_t deadline = deadline_t::never()) const;
 
-  /* Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as
+  /* Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as
    * Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB
-   * in size, this limit may be changed in the future. */
+   * in size; this limit may be changed in the future. */
   dd::task<Message> sendVideo(api::send_video_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the
-   * sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may
+   * sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may
    * be changed in the future. */
   dd::task<Message> sendAnimation(api::send_animation_request,
                                   deadline_t deadline = deadline_t::never()) const;
@@ -110,26 +111,37 @@ struct telegram {
   /* Use this method to send audio files, if you want Telegram clients to display the file as a playable voice
    * message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in
    * .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned.
-   * Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+   * Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
    */
   dd::task<Message> sendVoice(api::send_voice_request, deadline_t deadline = deadline_t::never()) const;
 
-  /* Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message
-   * is returned. */
+  /* Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is
+   * returned. */
   dd::task<Message> sendVideoNote(api::send_video_note_request,
                                   deadline_t deadline = deadline_t::never()) const;
+
+  /* Use this method to send a message with an HTML widget. Currently, in the production environment, widgets
+   * can be sent only to private chats, and sent widgets automatically have protected content and therefore
+   * can't be forwarded. On success, the sent Message is returned. */
+  dd::task<Message> sendWidget(api::send_widget_request, deadline_t deadline = deadline_t::never()) const;
+
+  /* Use this method to resend a shared widget created by the bot. Currently, in the production environment,
+   * widgets can be sent only to private chats, and sent widgets automatically have protected content and
+   * therefore can't be forwarded. On success, the sent Message is returned. */
+  dd::task<Message> sendSharedWidget(api::send_shared_widget_request,
+                                     deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to send paid media. On success, the sent Message is returned. */
   dd::task<Message> sendPaidMedia(api::send_paid_media_request,
                                   deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to send a group of photos, live photos, videos, documents or audios as an album.
-   * Documents and audio files can be only grouped in an album with messages of the same type. On success, an
+   * Documents and audio files can only be grouped in an album with messages of the same type. On success, an
    * Array of Message objects that were sent is returned. */
   dd::task<arrayof<Message>> sendMediaGroup(api::send_media_group_request,
                                             deadline_t deadline = deadline_t::never()) const;
 
-  /* Use this method to send point on the map. On success, the sent Message is returned. */
+  /* Use this method to send a point on the map. On success, the sent Message is returned. */
   dd::task<Message> sendLocation(api::send_location_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to send information about a venue. On success, the sent Message is returned. */
@@ -242,7 +254,7 @@ struct telegram {
                                      deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to set default chat permissions for all members. The bot must be an administrator in the
-   * group or a supergroup for this to work and must have the can_restrict_members administrator rights.
+   * group or a supergroup for this to work and must have the can_restrict_members administrator right.
    * Returns True on success. */
   dd::task<bool> setChatPermissions(api::set_chat_permissions_request,
                                     deadline_t deadline = deadline_t::never()) const;
@@ -255,7 +267,7 @@ struct telegram {
 
   /* Use this method to create an additional invite link for a chat. The bot must be an administrator in the
    * chat for this to work and must have the appropriate administrator rights. The link can be revoked using
-   * the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object. */
+   * the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object. */
   dd::task<ChatInviteLink> createChatInviteLink(api::create_chat_invite_link_request,
                                                 deadline_t deadline = deadline_t::never()) const;
 
@@ -266,20 +278,20 @@ struct telegram {
                                               deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to create a subscription invite link for a channel chat. The bot must have the
-   * can_invite_users administrator rights. The link can be edited using the method
+   * can_invite_users administrator right. The link can be edited using the method
    * editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite
    * link as a ChatInviteLink object. */
   dd::task<ChatInviteLink> createChatSubscriptionInviteLink(api::create_chat_subscription_invite_link_request,
                                                             deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to edit a subscription invite link created by the bot. The bot must have the
-   * can_invite_users administrator rights. Returns the edited invite link as a ChatInviteLink object. */
+   * can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object. */
   dd::task<ChatInviteLink> editChatSubscriptionInviteLink(api::edit_chat_subscription_invite_link_request,
                                                           deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link
    * is automatically generated. The bot must be an administrator in the chat for this to work and must have
-   * the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object. */
+   * the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object. */
   dd::task<ChatInviteLink> revokeChatInviteLink(api::revoke_chat_invite_link_request,
                                                 deadline_t deadline = deadline_t::never()) const;
 
@@ -366,6 +378,12 @@ struct telegram {
   dd::task<ChatMember> getChatMember(api::get_chat_member_request,
                                      deadline_t deadline = deadline_t::never()) const;
 
+  /* Use this method to get the list of backdrops, which can be used as the background of a theme of the
+   * screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops
+   * object. */
+  dd::task<ChatShareThemeBackdrops> getChatShareThemeBackdrops(
+      deadline_t deadline = deadline_t::never()) const;
+
   /* Use this method to get the last messages from the personal chat (i.e., the chat currently added to their
    * profile) of a given user. On success, an Array of Message objects is returned. */
   dd::task<arrayof<Message>> getUserPersonalChatMessages(api::get_user_personal_chat_messages_request,
@@ -391,33 +409,34 @@ struct telegram {
 
   /* Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case
    * of a supergroup chat the bot must be an administrator in the chat for this to work and must have the
-   * can_manage_topics administrator right. Returns information about the created topic as a ForumTopic
-   * object. */
+   * can_manage_topics administrator right. In the case of a private chat, a link to the topic can be created
+   * in the format https://t.me/<bot_username>/<message_thread_id>; the link opens the topic only for the
+   * user. Returns information about the created topic as a ForumTopic object. */
   dd::task<ForumTopic> createForumTopic(api::create_forum_topic_request,
                                         deadline_t deadline = deadline_t::never()) const;
 
-  /* Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a
+  /* Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a
    * user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and
-   * must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True
+   * must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True
    * on success. */
   dd::task<bool> editForumTopic(api::edit_forum_topic_request,
                                 deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in
-   * the chat for this to work and must have the can_manage_topics administrator rights, unless it is the
+   * the chat for this to work and must have the can_manage_topics administrator right, unless it is the
    * creator of the topic. Returns True on success. */
   dd::task<bool> closeForumTopic(api::close_forum_topic_request,
                                  deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in
-   * the chat for this to work and must have the can_manage_topics administrator rights, unless it is the
+   * the chat for this to work and must have the can_manage_topics administrator right, unless it is the
    * creator of the topic. Returns True on success. */
   dd::task<bool> reopenForumTopic(api::reopen_forum_topic_request,
                                   deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a
    * private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat
-   * for this to work and must have the can_delete_messages administrator rights. Returns True on success. */
+   * for this to work and must have the can_delete_messages administrator right. Returns True on success. */
   dd::task<bool> deleteForumTopic(api::delete_forum_topic_request,
                                   deadline_t deadline = deadline_t::never()) const;
 
@@ -429,31 +448,31 @@ struct telegram {
                                             deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an
-   * administrator in the chat for this to work and must have the can_manage_topics administrator rights.
+   * administrator in the chat for this to work and must have the can_manage_topics administrator right.
    * Returns True on success. */
   dd::task<bool> editGeneralForumTopic(api::edit_general_forum_topic_request,
                                        deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an
-   * administrator in the chat for this to work and must have the can_manage_topics administrator rights.
+   * administrator in the chat for this to work and must have the can_manage_topics administrator right.
    * Returns True on success. */
   dd::task<bool> closeGeneralForumTopic(api::close_general_forum_topic_request,
                                         deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an
-   * administrator in the chat for this to work and must have the can_manage_topics administrator rights. The
+   * administrator in the chat for this to work and must have the can_manage_topics administrator right. The
    * topic will be automatically unhidden if it was hidden. Returns True on success. */
   dd::task<bool> reopenGeneralForumTopic(api::reopen_general_forum_topic_request,
                                          deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator
-   * in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be
+   * in the chat for this to work and must have the can_manage_topics administrator right. The topic will be
    * automatically closed if it was open. Returns True on success. */
   dd::task<bool> hideGeneralForumTopic(api::hide_general_forum_topic_request,
                                        deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an
-   * administrator in the chat for this to work and must have the can_manage_topics administrator rights.
+   * administrator in the chat for this to work and must have the can_manage_topics administrator right.
    * Returns True on success. */
   dd::task<bool> unhideGeneralForumTopic(api::unhide_general_forum_topic_request,
                                          deadline_t deadline = deadline_t::never()) const;
@@ -464,11 +483,17 @@ struct telegram {
   dd::task<bool> unpinAllGeneralForumTopicMessages(api::unpin_all_general_forum_topic_messages_request,
                                                    deadline_t deadline = deadline_t::never()) const;
 
-  /* Use this method to send answers to callback queries sent from inline keyboards. The answer will be
-   * displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is
-   * returned. */
+  /* Use this method to send answers to callback queries sent from inline keyboards or rich messages. The
+   * answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On
+   * success, True is returned. */
   dd::task<bool> answerCallbackQuery(api::answer_callback_query_request,
                                      deadline_t deadline = deadline_t::never()) const;
+
+  /* Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds.
+   * The answer is received only by the widget that sent the query and doesn't change data of the widget; use
+   * editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned. */
+  dd::task<bool> answerWidgetQuery(api::answer_widget_query_request,
+                                   deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to reply to a received guest message. On success, a SentGuestMessage object is returned.
    */
@@ -502,6 +527,10 @@ struct telegram {
   /* Use this method to change the access settings of a managed bot. Returns True on success. */
   dd::task<bool> setManagedBotAccessSettings(api::set_managed_bot_access_settings_request,
                                              deadline_t deadline = deadline_t::never()) const;
+
+  /* Use this method to change the settings of the bot. Settings that aren't specified remain unchanged.
+   * Returns True on success. */
+  dd::task<bool> setMySettings(api::set_my_settings_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to change the list of the bot's commands. See this manual for more details about bot
    * commands. Returns True on success. */
@@ -601,29 +630,29 @@ struct telegram {
   dd::task<bool> removeChatVerification(api::remove_chat_verification_request,
                                         deadline_t deadline = deadline_t::never()) const;
 
-  /* Marks incoming message as read on behalf of a business account. Requires the can_read_messages business
-   * bot right. Returns True on success. */
+  /* Marks an incoming message as read on behalf of a business account. Requires the can_read_messages
+   * business bot right. Returns True on success. */
   dd::task<bool> readBusinessMessage(api::read_business_message_request,
                                      deadline_t deadline = deadline_t::never()) const;
 
-  /* Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right
-   * to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete
-   * any message. Returns True on success. */
+  /* Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot
+   * right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to
+   * delete any message. Returns True on success. */
   dd::task<bool> deleteBusinessMessages(api::delete_business_messages_request,
                                         deadline_t deadline = deadline_t::never()) const;
 
-  /* Changes the first and last name of a managed business account. Requires the can_change_name business bot
+  /* Changes the first and last name of a managed business account. Requires the can_edit_name business bot
    * right. Returns True on success. */
   dd::task<bool> setBusinessAccountName(api::set_business_account_name_request,
                                         deadline_t deadline = deadline_t::never()) const;
 
-  /* Changes the username of a managed business account. Requires the can_change_username business bot right.
+  /* Changes the username of a managed business account. Requires the can_edit_username business bot right.
    * Returns True on success. */
   dd::task<bool> setBusinessAccountUsername(api::set_business_account_username_request,
                                             deadline_t deadline = deadline_t::never()) const;
 
-  /* Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns
-   * True on success. */
+  /* Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True
+   * on success. */
   dd::task<bool> setBusinessAccountBio(api::set_business_account_bio_request,
                                        deadline_t deadline = deadline_t::never()) const;
 
@@ -665,6 +694,11 @@ struct telegram {
   dd::task<OwnedGifts> getChatGifts(api::get_chat_gifts_request,
                                     deadline_t deadline = deadline_t::never()) const;
 
+  /* Use this method to get information about a unique gift by its name. Returns a UniqueGift object on
+   * success. */
+  dd::task<UniqueGift> getUniqueGift(api::get_unique_gift_request,
+                                     deadline_t deadline = deadline_t::never()) const;
+
   /* Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot
    * right. Returns True on success. */
   dd::task<bool> convertGiftToStars(api::convert_gift_to_stars_request,
@@ -676,9 +710,15 @@ struct telegram {
   dd::task<bool> upgradeGift(api::upgrade_gift_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot
-   * right. Requires can_transfer_stars business bot right if the transfer is paid. Returns True on success.
-   */
+   * right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on
+   * success. */
   dd::task<bool> transferGift(api::transfer_gift_request, deadline_t deadline = deadline_t::never()) const;
+
+  /* Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it.
+   * Requires the can_convert_gifts_to_stars business bot right. The gift can be deleted only if it isn't
+   * limited (the field total_count of the Gift is omitted) and wasn't refunded. Returns True on success. */
+  dd::task<bool> deleteBusinessAccountGift(api::delete_business_account_gift_request,
+                                           deadline_t deadline = deadline_t::never()) const;
 
   /* Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot
    * right. Returns Story on success. */
@@ -714,25 +754,25 @@ struct telegram {
       api::save_prepared_keyboard_button_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to edit text, rich and game messages. On success, if the edited message is not an inline
-   * message, the edited Message is returned, otherwise True is returned. Note that business messages that
+   * message, the edited Message is returned; otherwise, True is returned. Note that business messages that
    * were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from
    * the time they were sent. */
   dd::task<oneof<bool, Message>> editMessageText(api::edit_message_text_request,
                                                  deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to edit captions of messages. On success, if the edited message is not an inline message,
-   * the edited Message is returned, otherwise True is returned. Note that business messages that were not
+   * the edited Message is returned; otherwise, True is returned. Note that business messages that were not
    * sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time
    * they were sent. */
   dd::task<oneof<bool, Message>> editMessageCaption(api::edit_message_caption_request,
                                                     deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a
-   * text or a rich message with a media. If a message is part of a message album, then it can be edited only
-   * to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a
+   * text or a rich message with media. If a message is part of a message album, then it can be edited only to
+   * an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a
    * video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously
    * uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline
-   * message, the edited Message is returned, otherwise True is returned. Note that business messages that
+   * message, the edited Message is returned; otherwise, True is returned. Note that business messages that
    * were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from
    * the time they were sent. */
   dd::task<oneof<bool, Message>> editMessageMedia(api::edit_message_media_request,
@@ -740,12 +780,12 @@ struct telegram {
 
   /* Use this method to edit live location messages. A location can be edited until its live_period expires or
    * editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is
-   * not an inline message, the edited Message is returned, otherwise True is returned. */
+   * not an inline message, the edited Message is returned; otherwise, True is returned. */
   dd::task<oneof<bool, Message>> editMessageLiveLocation(api::edit_message_live_location_request,
                                                          deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to stop updating a live location message before live_period expires. On success, if the
-   * message is not an inline message, the edited Message is returned, otherwise True is returned. */
+   * message is not an inline message, the edited Message is returned; otherwise, True is returned. */
   dd::task<oneof<bool, Message>> stopMessageLiveLocation(api::stop_message_live_location_request,
                                                          deadline_t deadline = deadline_t::never()) const;
 
@@ -754,8 +794,18 @@ struct telegram {
   dd::task<Message> editMessageChecklist(api::edit_message_checklist_request,
                                          deadline_t deadline = deadline_t::never()) const;
 
+  /* Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots).
+   * Public data of a shared widget can be changed at most once per second. On success, True is returned. */
+  dd::task<bool> editMessageWidgetData(api::edit_message_widget_data_request,
+                                       deadline_t deadline = deadline_t::never()) const;
+
+  /* Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited
+   * at most once per second. On success, True is returned. */
+  dd::task<bool> editSharedWidgetData(api::edit_shared_widget_data_request,
+                                      deadline_t deadline = deadline_t::never()) const;
+
   /* Use this method to edit only the reply markup of messages. On success, if the edited message is not an
-   * inline message, the edited Message is returned, otherwise True is returned. Note that business messages
+   * inline message, the edited Message is returned; otherwise, True is returned. Note that business messages
    * that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours
    * from the time they were sent. */
   dd::task<oneof<bool, Message>> editMessageReplyMarkup(api::edit_message_reply_markup_request,
@@ -802,9 +852,9 @@ struct telegram {
    * if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and
    * supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages
    * permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can
-   * delete any message there.- If the bot has can_delete_messages administrator right in a supergroup or a
-   * channel, it can delete any message there.- If the bot has can_manage_direct_messages administrator right
-   * in a channel, it can delete any message in the corresponding direct messages chat.Returns True on
+   * delete any message there.- If the bot has the can_delete_messages administrator right in a supergroup or
+   * a channel, it can delete any message there.- If the bot has the can_manage_direct_messages administrator
+   * right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on
    * success. */
   dd::task<bool> deleteMessage(api::delete_message_request, deadline_t deadline = deadline_t::never()) const;
 
@@ -961,7 +1011,7 @@ struct telegram {
   dd::task<bool> editUserStarSubscription(api::edit_user_star_subscription_request,
                                           deadline_t deadline = deadline_t::never()) const;
 
-  /* Informs a user that some of the Telegram Passport elements they provided contains errors. The user will
+  /* Informs a user that some of the Telegram Passport elements they provided contain errors. The user will
    * not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for
    * which you returned the error must change). Returns True on success. */
   dd::task<bool> setPassportDataErrors(api::set_passport_data_errors_request,
@@ -971,7 +1021,7 @@ struct telegram {
   dd::task<Message> sendGame(api::send_game_request, deadline_t deadline = deadline_t::never()) const;
 
   /* Use this method to set the score of the specified user in a game message. On success, if the message is
-   * not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new
+   * not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new
    * score is not greater than the user's current score in the chat and force is False. */
   dd::task<oneof<bool, Message>> setGameScore(api::set_game_score_request,
                                               deadline_t deadline = deadline_t::never()) const;

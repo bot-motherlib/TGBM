@@ -5,7 +5,7 @@
 namespace tgbm::api {
 
 struct delete_messages_request {
-  /* Unique identifier for the target chat or username of the target bot, supergroup or channel in the format
+  /* Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format
    * @username */
   int_or_str chat_id;
   /* A JSON-serialized list of 1-100 identifiers of messages to delete. See deleteMessage for limitations on
