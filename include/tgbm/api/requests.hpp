@@ -74,13 +74,16 @@ template <tgapi_request R>
   path += bottoken;
   path.push_back('/');
   path += R::api_method_name;
-  return http_request{
+  http_body body = make_http_body(r);
+  http_request req{
       .authority = {},  // setted in client
       .path = std::move(path),
       .method = R::http_method,
       .scheme = scheme_e::HTTPS,
-      .body = make_http_body(r),
+      .body = std::move(body.data),
   };
+  req.headers.push_back_lowercase(std::string_view("content-type"), std::move(body.content_type));
+  return req;
 }
 
 struct reqerr_t {

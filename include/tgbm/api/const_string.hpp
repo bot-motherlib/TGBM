@@ -11,7 +11,7 @@
 #include <tgbm/utils/algorithm.hpp>
 #include <tgbm/api/optional.hpp>
 
-#include <fmt/core.h>
+#include <fmt/format.h>
 
 namespace tgbm {
 

@@ -17,9 +17,9 @@ namespace tgbm {
       throw network_exception{""};
     case PROTOCOL_ERR:
       throw hidi::protocol_error{};
-    case CANCELLED:
+    case CANCELED:
       throw std::runtime_error("HTTP client: request was canceled");
-    case SERVER_CANCELLED_REQUEST:
+    case SERVER_CANCELED_REQUEST:
       throw std::runtime_error("HTTP client: request was canceled by server");
     default:
     case UNKNOWN_ERR:

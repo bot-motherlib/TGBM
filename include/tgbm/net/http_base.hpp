@@ -12,7 +12,7 @@ using hidi::byte_t;
 using hidi::e2str;
 using hidi::efromstr;
 using http2_client_options = hidi::h2client_options;
-using hidi::http_header_t;
+using hidi::http_header;
 using hidi::http_method_e;
 using hidi::http_request;
 using hidi::http_response;

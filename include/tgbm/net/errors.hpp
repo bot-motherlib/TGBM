@@ -5,7 +5,7 @@
 #undef NO_ERROR
 #include <exception>
 
-#include <fmt/core.h>
+#include <fmt/format.h>
 
 #include <tgbm/utils/macro.hpp>
 

@@ -23,7 +23,7 @@ src/api_types_cmp.cpp
 .trash/
 build/
 out/
-
+.clangd
 
 build*
 test.log

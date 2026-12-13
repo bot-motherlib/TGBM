@@ -4,7 +4,7 @@ include(cmake/get_cpm.cmake)
 if (WIN32)
   set(BOOST_CONTEXT_IMPLEMENTATION winfib CACHE STRING "Boost.Context implementation (fcontext, ucontext, winfib)" FORCE)
 endif()
-set(BOOST_INCLUDE_LIBRARIES system asio pfr json stacktrace)
+set(BOOST_INCLUDE_LIBRARIES system asio pfr json stacktrace intrusive smart_ptr process)
 CPMAddPackage(
   NAME BOOST
   VERSION 1.87.0
@@ -13,18 +13,20 @@ CPMAddPackage(
 )
 unset(BOOST_INCLUDE_LIBRARIES)
 
-CPMAddPackage("gh:fmtlib/fmt#11.2.0")
+CPMAddPackage("gh:fmtlib/fmt#12.2.1")
 
 CPMAddPackage(
   NAME KELCORO
   GIT_REPOSITORY https://github.com/kelbon/kelcoro
-  GIT_TAG v1.4.7
+  GIT_TAG v1.7.1
+  OPTIONS "KELCORO_ENABLE_TESTING OFF"
 )
 
 CPMAddPackage(
   NAME ANYANY
   GIT_REPOSITORY https://github.com/kelbon/AnyAny
-  GIT_TAG v1.3.0
+  GIT_TAG v1.4.0
+  OPTIONS "AA_ENABLE_TESTING OFF"
 )
 
 CPMAddPackage(
@@ -71,7 +73,7 @@ endif()
 CPMAddPackage(
   NAME HIDI
   GIT_REPOSITORY https://github.com/kelbon/hidi
-  GIT_TAG v0.15.1
+  GIT_TAG v1.0.2
   OPTIONS "HIDI_USE_CPM ON"
 )
 
